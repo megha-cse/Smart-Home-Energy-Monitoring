@@ -1,0 +1,344 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Home Energy Monitoring Dashboard">
+    <title>HomeEnergy | Smart Energy Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">⚡</div>
+            <div>
+                <h2>HomeEnergy</h2>
+                <span>SMART MONITORING</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#appliances" class="nav-link">▣ Appliances</a>
+            <a href="#analytics" class="nav-link">◷ Analytics</a>
+            <a href="#insights" class="nav-link">✧ Energy Insights</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="eco-card">
+                <div class="eco-icon">🌱</div>
+                <h3>Go Green!</h3>
+                <p>Monitor your energy to build a more sustainable home.</p>
+            </div>
+            <div class="profile">
+                <div class="avatar">M</div>
+                <div>
+                    <strong>Megha</strong>
+                    <span>Home Owner</span>
+                </div>
+                <span class="profile-more">•••</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">HOME / OVERVIEW</p>
+                <h1>Energy Dashboard</h1>
+                <p class="subtitle">Monitor your home's electricity consumption.</p>
+            </div>
+            <div class="top-actions">
+                <span class="demo-status"><span></span> Demo Data</span>
+                <button class="icon-button" title="Notifications">♧</button>
+                <div class="date-display" id="todayDate"></div>
+            </div>
+        </header>
+
+        <section class="welcome-row">
+            <div>
+                <h2>Good evening, Megha! 👋</h2>
+                <p>Here's what's happening with your home energy today.</p>
+            </div>
+            <div class="system-status">
+                <span class="status-dot"></span> Monitoring Preview
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Total Energy Usage</span>
+                    <div class="stat-icon purple">⚡</div>
+                </div>
+                <h2>18.6 <small>kWh</small></h2>
+                <p class="positive">↓ 8.4% <span>vs yesterday</span></p>
+                <div class="mini-bar"><span style="width:68%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Current Power</span>
+                    <div class="stat-icon blue">◉</div>
+                </div>
+                <h2>1,245 <small>W</small></h2>
+                <p class="neutral">● Normal <span>Power consumption</span></p>
+                <div class="mini-bar blue-bar"><span style="width:52%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Estimated Bill</span>
+                    <div class="stat-icon orange">₹</div>
+                </div>
+                <h2>₹2,790</h2>
+                <p class="warning">↑ 3.2% <span>vs last month</span></p>
+                <div class="mini-bar orange-bar"><span style="width:76%"></span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <span>Active Appliances</span>
+                    <div class="stat-icon green">⌂</div>
+                </div>
+                <h2>4 <small>/ 6</small></h2>
+                <p class="positive">● 4 Running <span>appliances</span></p>
+                <div class="mini-bar green-bar"><span style="width:67%"></span></div>
+            </div>
+
+        </section>
+
+        <section class="content-grid" id="analytics">
+
+            <div class="panel energy-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Energy Consumption</h3>
+                        <p>Track your electricity usage over time</p>
+                    </div>
+                    <select id="chartPeriod">
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+
+                <div class="chart-summary">
+                    <strong>18.6 kWh</strong>
+                    <span>Weekly consumption</span>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel distribution-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Energy Distribution</h3>
+                        <p>Usage by appliance</p>
+                    </div>
+                    <span class="more">•••</span>
+                </div>
+
+                <div class="donut-container">
+                    <canvas id="applianceChart"></canvas>
+                    <div class="donut-center">
+                        <strong>18.6</strong>
+                        <span>kWh used</span>
+                    </div>
+                </div>
+
+                <div class="legend">
+                    <div><span class="legend-dot purple-dot"></span> Air Conditioner <strong>38%</strong></div>
+                    <div><span class="legend-dot blue-dot"></span> Refrigerator <strong>25%</strong></div>
+                    <div><span class="legend-dot orange-dot"></span> Washing Machine <strong>20%</strong></div>
+                    <div><span class="legend-dot green-dot"></span> Others <strong>17%</strong></div>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="panel appliances-panel" id="appliances">
+            <div class="panel-heading">
+                <div>
+                    <h3>Appliance Monitoring</h3>
+                    <p>Monitor individual appliance consumption</p>
+                </div>
+                <span class="device-count">6 Devices</span>
+            </div>
+
+            <div class="appliance-grid">
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon ac">❄</div>
+                        <span class="device-on">● ON</span>
+                    </div>
+                    <h4>Air Conditioner</h4>
+                    <p>Living Room</p>
+                    <div class="appliance-reading">
+                        <strong>850 W</strong>
+                        <span>4.2 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:82%"></span></div>
+                </div>
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon fridge">▥</div>
+                        <span class="device-on">● ON</span>
+                    </div>
+                    <h4>Refrigerator</h4>
+                    <p>Kitchen</p>
+                    <div class="appliance-reading">
+                        <strong>180 W</strong>
+                        <span>3.1 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:58%"></span></div>
+                </div>
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon tv">▣</div>
+                        <span class="device-off">● OFF</span>
+                    </div>
+                    <h4>Smart Television</h4>
+                    <p>Bedroom</p>
+                    <div class="appliance-reading">
+                        <strong>0 W</strong>
+                        <span>1.4 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:28%"></span></div>
+                </div>
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon wash">◉</div>
+                        <span class="device-on">● ON</span>
+                    </div>
+                    <h4>Washing Machine</h4>
+                    <p>Utility Room</p>
+                    <div class="appliance-reading">
+                        <strong>420 W</strong>
+                        <span>2.8 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:49%"></span></div>
+                </div>
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon light">☼</div>
+                        <span class="device-on">● ON</span>
+                    </div>
+                    <h4>Smart Lighting</h4>
+                    <p>Entire Home</p>
+                    <div class="appliance-reading">
+                        <strong>45 W</strong>
+                        <span>1.2 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:22%"></span></div>
+                </div>
+
+                <div class="appliance-card">
+                    <div class="appliance-heading">
+                        <div class="appliance-icon fan">✣</div>
+                        <span class="device-off">● OFF</span>
+                    </div>
+                    <h4>Ceiling Fan</h4>
+                    <p>Bedroom</p>
+                    <div class="appliance-reading">
+                        <strong>0 W</strong>
+                        <span>0.9 kWh today</span>
+                    </div>
+                    <div class="usage-track"><span style="width:18%"></span></div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="panel electrical-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Electrical Parameters</h3>
+                        <p>Illustrative electrical measurements</p>
+                    </div>
+                    <span class="live-label">DEMO</span>
+                </div>
+
+                <div class="parameter-grid">
+                    <div class="parameter">
+                        <span>Voltage</span>
+                        <strong>230.4 <small>V</small></strong>
+                        <p>Nominal supply</p>
+                    </div>
+                    <div class="parameter">
+                        <span>Current</span>
+                        <strong>5.41 <small>A</small></strong>
+                        <p>Estimated current</p>
+                    </div>
+                    <div class="parameter">
+                        <span>Power</span>
+                        <strong>1,245 <small>W</small></strong>
+                        <p>Active load preview</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel insights-panel" id="insights">
+                <div class="panel-heading">
+                    <div>
+                        <h3>Energy Insights</h3>
+                        <p>Suggestions for better efficiency</p>
+                    </div>
+                    <span>✧</span>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-icon">🌱</div>
+                    <div>
+                        <strong>Reduce standby usage</strong>
+                        <p>Switch off unused devices to save energy.</p>
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-icon">❄</div>
+                    <div>
+                        <strong>Optimize AC temperature</strong>
+                        <p>Try maintaining 24–26°C for efficiency.</p>
+                    </div>
+                </div>
+
+                <div class="insight-item">
+                    <div class="insight-icon">💡</div>
+                    <div>
+                        <strong>Use LED lighting</strong>
+                        <p>Energy-efficient lighting reduces usage.</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 HomeEnergy. Smart Energy Monitoring Dashboard.</p>
+            <span>Frontend Demonstration · Sample Data Only</span>
+        </footer>
+
+    </main>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
