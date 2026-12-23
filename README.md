@@ -1,21 +1,26 @@
-﻿# Smart Home Energy Monitoring System
+﻿
+# Smart Home Energy Monitoring System
 
-A professional frontend dashboard concept for an IoT-based Smart Home Energy Monitoring System.
+A professional dashboard concept for monitoring household electricity consumption, tracking appliance-wise energy usage, and promoting energy-efficient living.
 
 ## Dashboard Preview
 
-This project currently contains the frontend dashboard with illustrative demonstration data.
+![Smart Home Energy Dashboard](assets/screenshots/smarthomedashboard.png)
 
-## Features
+## Project Overview
 
-- Energy consumption overview
-- Electricity usage statistics
-- Interactive weekly and monthly energy chart
-- Appliance-wise energy distribution
-- Individual appliance monitoring cards
-- Electrical parameter preview
-- Energy-saving insights
-- Responsive dashboard design
+The Smart Home Energy Monitoring System aims to help users understand and manage their household electricity consumption through a centralized monitoring dashboard.
+
+The dashboard provides a visual overview of energy usage, estimated electricity costs, appliance consumption, and energy-saving insights.
+
+## Dashboard Features
+
+- **Energy Overview:** Displays total energy consumption and estimated electricity costs.
+- **Power Monitoring:** Shows current household power consumption.
+- **Appliance Monitoring:** Visualizes individual appliance energy usage.
+- **Energy Analytics:** Provides weekly and monthly consumption charts.
+- **Electrical Parameters:** Displays voltage, current, and power factor sample values.
+- **Energy Insights:** Highlights opportunities to reduce electricity consumption.
 
 ## Technologies Used
 
@@ -28,44 +33,39 @@ This project currently contains the frontend dashboard with illustrative demonst
 
 ```text
 Smart-Home-Energy-Monitoring/
+│
 ├── index.html
 ├── README.md
+├── .gitignore
+│
 ├── css/
 │   └── style.css
+│
 ├── js/
 │   └── script.js
+│
 └── assets/
     └── screenshots/
+        └── smarthomedashboard.png
 ```
 
-## Run Locally
+## Current Implementation
 
-Open `index.html` in a modern web browser.
+This repository currently contains the frontend dashboard prototype. The displayed readings are demonstration data and are not collected from actual household electrical sensors.
 
-An internet connection is needed to load Chart.js and Google Fonts from their CDNs.
+## Future Enhancements
 
-## Current Development Status
-
-Phase 1: Frontend dashboard completed.
-
-The current readings are illustrative sample values, not live hardware measurements.
-
-## Future Development
-
-- ESP32 microcontroller integration
-- Current and voltage sensing
-- Sensor calibration
+- ESP32-based energy monitoring
+- Smart current and voltage sensors
 - MQTT communication
-- InfluxDB data storage
-- Grafana analytics
-- Home Assistant integration
-- Real-time alerts and automations
-- Hardware deployment and testing
+- Real-time data integration
+- InfluxDB and Grafana integration
+- Home Assistant automation and alerts
 
-## Project Purpose
+## Project Goal
 
-The proposed system aims to monitor household electricity consumption, identify energy usage patterns, and support more efficient energy management.
+To develop a smart energy monitoring solution that helps households visualize electricity usage, identify energy-consuming appliances, and make informed decisions about energy efficiency.
 
 ---
 
-Created as a frontend demonstration project.
+**Developed by Megha**
